@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЖІБЕК ЖОЛЫ — Интерактивті карта</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root {
+      --bg: #10100d;
+      --gold: #e9bd68;
+      --gold2: #d9b66d;
+      --line: #39352b;
+      --text: #f2e6ce;
+      --muted: #b9b2a3;
+      --syr: #e9bd68;
+      --talas: #c07a3c;
+      --zhetysu: #8fb7a6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, sans-serif; }
+
+    .top-line { height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 4%; border-bottom: 1px solid var(--line);
+    }
+    .logo { color: var(--gold); font: bold 22px Georgia, serif; letter-spacing: 3px; }
+    .logo span { color: var(--text); }
+    .back {
+      padding: 9px 16px; border: 1px solid var(--gold); border-radius: 5px;
+      background: #dfbb70; color: #17140e; font-weight: bold; font-size: 12px;
+      letter-spacing: 1px; text-decoration: none;
+    }
+    .back:hover { background: #edcc87; }
+
+    .page { padding: 34px 4% 30px; }
+    .eyebrow { color: var(--gold2); font-size: 12px; letter-spacing: 4px; margin-bottom: 10px; }
+    h1 { margin: 0 0 12px; color: var(--gold); font: bold clamp(36px, 5vw, 60px) Georgia, serif; }
+    .subtitle { margin: 0 0 22px; max-width: 760px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+    .search {
+      width: min(420px, 100%); padding: 12px 16px; margin-bottom: 16px;
+      background: #191914; border: 1px solid #514633; border-radius: 6px;
+      color: var(--text); font-size: 14px; outline: none;
+    }
+    .search:focus { border-color: var(--gold); }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .filter {
+      padding: 9px 16px; background: transparent; color: var(--text);
+      border: 1px solid #514633; border-radius: 999px; cursor: pointer;
+      font-size: 12px; font-weight: bold; letter-spacing: 1px; transition: 0.2s;
+    }
+    .filter:hover { border-color: var(--gold); }
+    .filter.active { background: var(--gold2); color: #17140e; border-color: var(--gold2); }
+    .route-toggle { margin-left: auto; }
+
+    .map-wrap { position: relative; border: 1px solid #514633; border-radius: 12px; overflow: hidden; }
+    #map { height: 620px; background: #1b1a15; }
+    .counter {
+      position: absolute; top: 14px; right: 14px; z-index: 500;
+      padding: 7px 12px; background: rgba(16,16,13,0.92); border: 1px solid var(--gold2);
+      border-radius: 6px; color: var(--gold); font-size: 12px; font-weight: bold;
+    }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 14px; color: var(--muted); font-size: 13px; align-items: center; }
+    .legend-item { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #10100d; box-shadow: 0 0 0 1px currentColor; }
+    .syr-dot { background: var(--syr); color: var(--syr); }
+    .talas-dot { background: var(--talas); color: var(--talas); }
+    .zhetysu-dot { background: var(--zhetysu); color: var(--zhetysu); }
+    .route-line { width: 26px; border-top: 2px dashed var(--gold); }
+    .legend .note { font-style: italic; opacity: 0.8; }
+
+    footer { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); color: #8f8775; font-size: 12px; text-align: center; letter-spacing: 1px; }
+
+    /* Leaflet терезелері */
+    .leaflet-popup-content-wrapper {
+      background: #171711; color: var(--text); border: 1px solid var(--gold2); border-radius: 10px;
+    }
+    .leaflet-popup-tip { background: #171711; }
+    .leaflet-popup-content { margin: 14px 16px; width: 250px !important; }
+    .leaflet-container a.leaflet-popup-close-button { color: var(--gold); }
+    .pop-img { width: 100%; height: 120px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; border: 1px solid #514633; }
+    .pop-tag { display: inline-block; font-size: 10px; letter-spacing: 2px; font-weight: bold; padding: 2px 8px; border-radius: 4px; color: #10100d; margin-bottom: 6px; }
+    .pop-name { color: var(--gold); font: bold 18px Georgia, serif; margin: 2px 0 4px; }
+    .pop-meta { color: var(--muted); font-size: 11px; margin-bottom: 8px; }
+    .pop-desc { color: var(--text); font-size: 13px; line-height: 1.55; margin: 0; }
+    .leaflet-tooltip.site-label {
+      background: rgba(16,16,13,0.9); color: var(--text); border: 1px solid #514633;
+      font-size: 11px; box-shadow: none;
+    }
+    .leaflet-tooltip.site-label::before { display: none; }
+
+    @media (max-width: 700px) {
+      #map { height: 460px; }
+      .route-toggle { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-line"></div>
+
+  <header class="header">
+    <div class="logo">ЖІБЕК ЖОЛЫ<span>.</span></div>
+    <a href="explore.html" class="back">← АРТҚА</a>
+  </header>
+
+  <main class="page">
+    <div class="eyebrow">01 / ЗЕРТТЕУ ҚҰРАЛДАРЫ</div>
+    <h1>Интерактивті карта.</h1>
+    <p class="subtitle">
+      Ұлы Жібек жолының Қазақстан жеріндегі қалалары мен ескерткіштерін зертте.
+      Нысанды басып, ол туралы қысқаша мәлімет ал.
+    </p>
+
+    <input type="text" id="search" class="search" placeholder="Қаланы немесе ескерткішті іздеу...">
+
+    <div class="controls">
+      <button class="filter active" data-group="all">БАРЛЫҒЫ</button>
+      <button class="filter" data-group="syr">СЫРДАРИЯ БОЙЫ</button>
+      <button class="filter" data-group="talas">ТАЛАС – ШУ</button>
+      <button class="filter" data-group="zhetysu">ЖЕТІСУ</button>
+      <button class="filter route-toggle active" id="routeToggle">МАРШРУТ СЫЗЫҒЫ</button>
+    </div>
+
+    <div class="map-wrap">
+      <div class="counter" id="counter">0 нысан</div>
+      <div id="map"></div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="dot syr-dot"></span> Сырдария бойы</div>
+      <div class="legend-item"><span class="dot talas-dot"></span> Талас – Шу</div>
+      <div class="legend-item"><span class="dot zhetysu-dot"></span> Жетісу</div>
+      <div class="legend-item"><span class="route-line"></span> Керуен жолы (шартты)</div>
+      <span class="note">* Нысандардың орналасуы шамамен көрсетілген.</span>
+    </div>
+
+    <footer>© ЖІБЕК ЖОЛЫ — Интерактивті карта</footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map', { scrollWheelZoom: true }).setView([43.9, 72.5], 6);
+
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles © Esri',
+      maxZoom: 18
+    }).addTo(map);
+
+    const IMG = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=500&q=70`;
+
+    const GROUPS = {
+      syr:     { name: 'Сырдария бойы', color: '#e9bd68' },
+      talas:   { name: 'Талас – Шу',    color: '#c07a3c' },
+      zhetysu: { name: 'Жетісу',        color: '#8fb7a6' }
+    };
+
+    const sites = [
+      /* ===== Сырдария бойы ===== */
+      { name: 'Отырар', group: 'syr', type: 'Ортағасырлық қала орны', region: 'Түркістан облысы',
+        description: 'Жібек жолының ірі сауда орталығы, әл-Фарабидің туған өңірі. 1219–1220 жж. моңғолдарға қарсы тұрды.',
+        lat: 42.852, lng: 68.303, link: 'otyrar.html' },
+      { name: 'Арыстан баб кесенесі', group: 'syr', type: 'Кесене', region: 'Түркістан облысы',
+        description: 'Қожа Ахмет Ясауидің ұстазы саналатын Арыстан бабтың кесенесі, Отырар маңында.',
+        lat: 42.835, lng: 68.262 },
+      { name: 'Түркістан (Ясы)', group: 'syr', type: 'Қала · ЮНЕСКО (2003)', region: 'Түркістан облысы',
+        description: 'Қожа Ахмет Ясауи кесенесі орналасқан түркі әлемінің рухани орталығы.',
+        lat: 43.293, lng: 68.271, image: IMG('photo-1579983291208-99ab7827fd5c') },
+      { name: 'Сауран', group: 'syr', type: 'Бекініс-қала орны', region: 'Түркістан облысы',
+        description: 'Қорғаны мен қақпалары жақсы сақталған ортағасырлық бекініс-қала.',
+        lat: 43.50, lng: 67.94 },
+      { name: 'Сығанақ', group: 'syr', type: 'Ортағасырлық қала орны', region: 'Қызылорда облысы',
+        description: 'XIV ғасырда Ақ Орданың астанасы болған, дала мен қаланы жалғаған сауда түйіні.',
+        lat: 44.07, lng: 66.70 },
+      { name: 'Испиджаб (Сайрам)', group: 'syr', type: 'Көне қала', region: 'Түркістан облысы',
+        description: 'Оңтүстік Қазақстандағы ең көне қалалардың бірі, ірі сауда және қолөнер орталығы.',
+        lat: 42.300, lng: 69.770 },
+      { name: 'Шымкент қалашығы', group: 'syr', type: 'Ортағасырлық қала орны', region: 'Шымкент қаласы',
+        description: 'Жібек жолы бойындағы ортағасырлық бекет, қазіргі Шымкенттің тарихи өзегі.',
+        lat: 42.320, lng: 69.600 },
+
+      /* ===== Талас – Шу ===== */
+      { name: 'Тараз', group: 'talas', type: 'Көне қала', region: 'Жамбыл облысы',
+        description: 'Талас аңғарындағы көне сауда қаласы, 2002 жылы 2000 жылдығы тойланды.',
+        lat: 42.900, lng: 71.370 },
+      { name: 'Айша бибі кесенесі', group: 'talas', type: 'Кесене (XI–XII ғғ.)', region: 'Жамбыл облысы',
+        description: 'Ою-өрнекті терракота кірпіштен салынған әйгілі сәулет ескерткіші.',
+        lat: 42.849, lng: 71.214 },
+      { name: 'Көстөбе', group: 'talas', type: 'Қала орны · ЮНЕСКО (2014)', region: 'Жамбыл облысы',
+        description: 'Жібек жолы бойындағы ортағасырлық қала орны, ЮНЕСКО тізіміндегі нысан.',
+        lat: 42.98, lng: 71.12 },
+      { name: 'Ақтөбе', group: 'talas', type: 'Қала орны · ЮНЕСКО (2014)', region: 'Жамбыл облысы',
+        description: 'Талас өңіріндегі ортағасырлық қала орны, ЮНЕСКО тізіміндегі нысан.',
+        lat: 43.10, lng: 71.70 },
+      { name: 'Ақыртас', group: 'talas', type: 'Сарай кешені · ЮНЕСКО (2014)', region: 'Жамбыл облысы',
+        description: 'Ірі тас блоктардан салынған жұмбақ сарай кешенінің орны.',
+        lat: 42.968, lng: 72.239 },
+      { name: 'Құлан', group: 'talas', type: 'Қала орны · ЮНЕСКО (2014)', region: 'Жамбыл облысы',
+        description: 'Шу аңғарына бара жатқан жол бойындағы ірі ортағасырлық қала.',
+        lat: 42.925, lng: 72.742 },
+      { name: 'Өрнек', group: 'talas', type: 'Қала орны · ЮНЕСКО (2014)', region: 'Жамбыл облысы',
+        description: 'Талас Алатауының етегіндегі ортағасырлық қоныс орны.',
+        lat: 42.86, lng: 73.04 },
+      { name: 'Мерке', group: 'talas', type: 'Ортағасырлық қала орны', region: 'Жамбыл облысы',
+        description: 'Талас бағытынан Шу аңғарына өтетін жолдағы сауда бекеті.',
+        lat: 42.870, lng: 73.180 },
+
+      /* ===== Жетісу ===== */
+      { name: 'Алмату', group: 'zhetysu', type: 'Ортағасырлық қала', region: 'Алматы қаласы',
+        description: 'Қазіргі Алматының орнындағы ортағасырлық сауда қаласы.',
+        lat: 43.238, lng: 76.889 },
+      { name: 'Талхиз (Талғар)', group: 'zhetysu', type: 'Қала орны · ЮНЕСКО (2014)', region: 'Алматы облысы',
+        description: 'Іле Алатауының етегіндегі ортағасырлық қала, ұзақ жылдар бойы қазылып зерттелген.',
+        lat: 43.295, lng: 77.235 },
+      { name: 'Қарамерген', group: 'zhetysu', type: 'Қала орны · ЮНЕСКО (2014)', region: 'Алматы облысы',
+        description: 'Іле өзенінің төменгі ағысындағы ортағасырлық керуен бекеті.',
+        lat: 45.12, lng: 75.30 },
+      { name: 'Қаялық', group: 'zhetysu', type: 'Қала орны · ЮНЕСКО (2014)', region: 'Жетісу облысы',
+        description: 'Жетісудың ірі сауда қаласы. 1253 жылы мұнда Гильом де Рубрук болған.',
+        lat: 45.43, lng: 79.97 },
+      { name: 'Қорғас', group: 'zhetysu', type: 'Қазіргі «Шығыс қақпасы»', region: 'Жетісу облысы',
+        description: 'Қытаймен шекарадағы құрғақ порт — жаңа Жібек жолының маңызды түйіні.',
+        lat: 44.20, lng: 80.40 }
+    ];
+
+    /* Маркерлер */
+    const markers = sites.map((s) => {
+      const g = GROUPS[s.group];
+      const m = L.circleMarker([s.lat, s.lng], {
+        radius: 8, color: '#10100d', weight: 2, fillColor: g.color, fillOpacity: 1
+      });
+      m.bindTooltip(s.name, { className: 'site-label', direction: 'top', offset: [0, -8] });
+      m.bindPopup(`
+        ${s.image ? `<img class="pop-img" src="${s.image}" alt="${s.name}">` : ''}
+        <span class="pop-tag" style="background:${g.color}">${g.name.toUpperCase()}</span>
+        <div class="pop-name">${s.name}</div>
+        <div class="pop-meta">${s.type} · ${s.region}</div>
+        <p class="pop-desc">${s.description}</p>
+        ${s.link ? `<p class="pop-desc" style="margin-top:8px"><a href="${s.link}" style="color:#e9bd68">Толығырақ оқу →</a></p>` : ''}
+      `);
+      m.site = s;
+      return m;
+    });
+
+    const layer = L.layerGroup(markers).addTo(map);
+
+    /* Шартты керуен жолы */
+    const byName = (n) => { const s = sites.find((x) => x.name === n); return [s.lat, s.lng]; };
+    const routeMain = L.polyline([
+      byName('Сығанақ'), byName('Сауран'), byName('Түркістан (Ясы)'), byName('Отырар'),
+      byName('Испиджаб (Сайрам)'), byName('Тараз'), byName('Ақыртас'), byName('Құлан'),
+      byName('Мерке'), [43.10, 75.00], byName('Алмату'), byName('Талхиз (Талғар)'),
+      [44.40, 78.10], byName('Қаялық')
+    ], { color: '#9a5f1c', weight: 3.5, dashArray: '9 8', opacity: 0.95 });
+    const routeBranch = L.polyline([
+      byName('Талхиз (Талғар)'), [43.90, 79.00], byName('Қорғас')
+    ], { color: '#9a5f1c', weight: 2.5, dashArray: '3 7', opacity: 0.85 });
+    const routes = L.layerGroup([routeMain, routeBranch]).addTo(map);
+    routes.eachLayer((l) => l.bringToBack());
+
+    /* Сүзгі және іздеу */
+    const counter = document.getElementById('counter');
+    const search = document.getElementById('search');
+    let group = 'all';
+
+    function apply() {
+      const q = search.value.trim().toLowerCase();
+      layer.clearLayers();
+      let n = 0;
+      markers.forEach((m) => {
+        const okGroup = group === 'all' || m.site.group === group;
+        const okText = !q || m.site.name.toLowerCase().includes(q) || m.site.type.toLowerCase().includes(q) || m.site.region.toLowerCase().includes(q);
+        if (okGroup && okText) { layer.addLayer(m); n++; }
+      });
+      counter.textContent = `${n} нысан`;
+      if (q && n === 1) {
+        const only = layer.getLayers()[0];
+        map.setView(only.getLatLng(), 9);
+        only.openPopup();
+      }
+    }
+
+    document.querySelectorAll('.filter[data-group]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.filter[data-group]').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        group = b.dataset.group;
+        apply();
+      });
+    });
+
+    document.getElementById('routeToggle').addEventListener('click', (e) => {
+      const on = e.currentTarget.classList.toggle('active');
+      if (on) routes.addTo(map); else map.removeLayer(routes);
+    });
+
+    search.addEventListener('input', apply);
+    apply();
+  </script>
+</body>
+</html>

@@ -3,392 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ұлы Жібек жолы — Қазақстан тарихы</title>
-  <meta name="description" content="Ұлы Жібек жолы: тарихы, Қазақстан жеріндегі қалалары, тауарлары, тұлғалары және бүгінгі мұрасы.">
-  <link rel="stylesheet" href="style.css">
+  <title>ЖІБЕК ЖОЛЫ — Қазақстан тарихы</title>
+  <meta name="description" content="Ұлы Жібек жолының Қазақстандағы тарихы: қалалар, сауда, мәдениет, интерактивті карта және 3D реконструкция.">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
-  <header class="topbar">
-    <a href="#hero" class="brand">ЖІБЕК ЖОЛЫ</a>
-    <nav class="menu" aria-label="Бөлімдер">
-      <a href="#kirispe">Кіріспе</a>
-      <a href="#tarih">Тарихы</a>
-      <a href="#bagyt">Бағыттар</a>
-      <a href="#qalalar">Қалалар</a>
-      <a href="#tauar">Тауарлар</a>
-      <a href="#tulgalar">Тұлғалар</a>
-      <a href="#buginI">Бүгін</a>
-      <a href="#quiz">Сынақ</a>
-    </nav>
-    <button id="fullscreen" class="fs-btn" title="Презентация режимі (F)">⛶ <span>Презентация</span></button>
-  </header>
+<header>
+  <a class="logo" href="#home">⌁ ЖІБЕК ЖОЛЫ</a>
+  <nav>
+    <a href="#home">Басты бет</a>
+    <a href="#opening">Ашылуы</a>
+    <a href="#bloom">Гүлденуі</a>
+    <a href="#legacy">Мұрасы</a>
+    <a href="#sites">Қалалар</a>
+  </nav>
+</header>
 
-  <nav class="dots" aria-label="Слайдтар" id="dots"></nav>
+<section class="hero" id="home">
+  <p class="eyebrow">ҚАЗАҚСТАН ТАРИХЫ</p>
+  <h1>ЖІБЕК ЖОЛЫ</h1>
+  <h2>Шығыс пен Батысты жалғаған керуендер жолы</h2>
+  <p>Ұлы Жібек жолының тарихын, Қазақстан жеріндегі ортағасырлық қалаларын, сауда мен мәдени байланыстарын зерттеңіз.</p>
+  <a class="btn" href="explore.html">Зерттеуді бастау →</a>
+</section>
 
-  <main>
-    <!-- 1. Титул -->
-    <section id="hero" class="slide hero" data-title="Титул">
-      <div class="hero-banner">
-        <p class="kicker reveal">Қазақстан тарихы</p>
-        <h1 class="reveal">ҰЛЫ ЖІБЕК ЖОЛЫ</h1>
-        <h2 class="hero-sub reveal">Шығыс пен Батысты жалғаған керуен жолы</h2>
-        <p class="hero-text reveal">Жолдың тарихын, Қазақстан жеріндегі қалаларын, тауарлары мен тұлғаларын және бүгінгі мұрасын бірге қарастырайық.</p>
-        <p class="byline reveal">Дайындаған: <b>Студенттің аты-жөні</b> · Тобы: <b>___</b></p>
-        <a href="#kirispe" class="btn reveal">Бастау →</a>
-      </div>
-      <div class="periods">
-        <a href="#tarih" class="period reveal">
-          <h3>Жолдың ашылуы</h3>
-          <p>Б.з.д. II ғасыр: Чжан Цянь елшілігі және алғашқы керуендер.</p>
-        </a>
-        <a href="#qalalar" class="period reveal">
-          <h3>Гүлдену дәуірі</h3>
-          <p>IX–XII ғасырлар: Отырар, Тараз, Сығанақ — ірі сауда орталықтары.</p>
-        </a>
-        <a href="#buginI" class="period reveal">
-          <h3>Бүгінгі мұра</h3>
-          <p>2014 жыл: ЮНЕСКО тізімі және жаңа Жібек жолы бастамалары.</p>
-        </a>
-      </div>
-    </section>
+<section class="periods" id="periods">
+  <article class="card" id="opening">
+    <h2>Жолдың ашылуы</h2>
+    <p>Б.з.д. II ғасыр: Чжан Цянь елшілігі және алғашқы керуен жолдары.</p>
+  </article>
 
-    <!-- 2. Кіріспе -->
-    <section id="kirispe" class="slide" data-title="Кіріспе">
-      <div class="wrap">
-        <p class="kicker reveal">01 · Кіріспе</p>
-        <h2 class="reveal">Жібек жолы дегеніміз не?</h2>
-        <div class="two-col">
-          <div class="reveal">
-            <p class="big-text">
-              <b>Ұлы Жібек жолы</b> — б.з.д. II ғасырдан б.з. XVI ғасырына дейін Қытайды Орталық Азия,
-              Иран, Таяу Шығыс және Жерорта теңізі елдерімен байланыстырған керуен жолдарының желісі.
-            </p>
-            <p>
-              Бұл бір ғана жол емес, мыңдаған шақырымға созылған көптеген тармақтардан тұратын
-              сауда және мәдени байланыс торабы болды. Ол арқылы тек тауар ғана емес, діндер,
-              ғылым, өнер мен технологиялар да тарады.
-            </p>
-            <blockquote>
-              «Жібек жолы» атауын 1877 жылы неміс ғалымы <b>Фердинанд фон Рихтгофен</b> ұсынған.
-            </blockquote>
-          </div>
-          <div class="stats reveal">
-            <div class="stat"><span class="num" data-count="1500" data-suffix="+">0</span><span class="label">жыл бойы жұмыс істеді</span></div>
-            <div class="stat"><span class="num" data-count="12000" data-prefix="≈">0</span><span class="label">шақырым ұзындығы</span></div>
-            <div class="stat"><span class="num" data-count="33">0</span><span class="label">нысан ЮНЕСКО тізімінде (2014)</span></div>
-            <div class="stat"><span class="num" data-count="8">0</span><span class="label">нысан — Қазақстан жерінде</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <article class="card" id="bloom">
+    <h2>Гүлдену дәуірі</h2>
+    <p>VI–XII ғасырлар: Отырар, Тараз, Испиджаб — ірі сауда орталықтары.</p>
+  </article>
 
-    <!-- 3. Тарихы -->
-    <section id="tarih" class="slide light"data-title="Тарихы">
-      <div class="wrap">
-        <p class="kicker reveal">02 · Тарихы</p>
-        <h2 class="reveal">Жолдың тарихи кезеңдері</h2>
-        <ol class="timeline">
-          <li class="reveal">
-            <span class="year">Б.з.д. 138 ж.</span>
-            <h3>Чжан Цянь елшілігі</h3>
-            <p>Хань императоры У-ди Чжан Цяньды батыс елдеріне аттандырды. Бұл сапар Қытай мен Орталық Азия арасындағы тұрақты сауда байланысының бастауы болды.</p>
-          </li>
-          <li class="reveal">
-            <span class="year">VI ғ.</span>
-            <h3>Түрік қағанаты</h3>
-            <p>Түрік қағанаты жолдың маңызды бөлігін бақылауға алып, керуендердің қауіпсіздігін қамтамасыз етті. Жетісу мен Оңтүстік Қазақстан арқылы өтетін тармақ белсенді дамыды.</p>
-          </li>
-          <li class="reveal">
-            <span class="year">751 ж.</span>
-            <h3>Атлах (Талас) шайқасы</h3>
-            <p>Араб халифаты мен Таң империясы арасындағы шайқас Тараз маңында өтті. Аңыз бойынша, осыдан кейін қағаз жасау өнері батысқа тарады.</p>
-          </li>
-          <li class="reveal">
-            <span class="year">IX–XII ғғ.</span>
-            <h3>Гүлдену кезеңі</h3>
-            <p>Отырар, Тараз, Испиджаб, Сығанақ сияқты қалалар ірі сауда, қолөнер және ғылым орталықтарына айналды.</p>
-          </li>
-          <li class="reveal">
-            <span class="year">XIII ғ.</span>
-            <h3>Моңғол дәуірі</h3>
-            <p>1219–1220 жж. Отырар Шыңғыс хан әскеріне ұзақ қарсылық көрсетті. Кейін біртұтас Моңғол империясы кезінде жол қайта жанданды, Марко Поло осы кезеңде саяхат жасады.</p>
-          </li>
-          <li class="reveal">
-            <span class="year">XV–XVI ғғ.</span>
-            <h3>Құлдырау</h3>
-            <p>Теңіз жолдарының ашылуы (Васко да Гама, 1498 ж.) және саяси бытыраңқылық салдарынан құрлық жолының маңызы төмендеді.</p>
-          </li>
-          <li class="reveal">
-            <span class="year">2014 ж.</span>
-            <h3>ЮНЕСКО мұрасы</h3>
-            <p>«Жібек жолы: Чанъань – Тянь-Шань дәлізінің жолдар желісі» Қазақстан, Қытай және Қырғызстанның бірлескен номинациясы ретінде Бүкіләлемдік мұра тізіміне енді.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
+  <article class="card" id="legacy">
+    <h2>Бүгінгі мұрасы</h2>
+    <p>ЮНЕСКО тізіміндегі ескерткіштер және жаңа Жібек жолы бастамалары.</p>
+  </article>
+</section>
 
-    <!-- 4. Бағыттар -->
-    <section id="bagyt" class="slide" data-title="Бағыттар">
-      <div class="wrap">
-        <p class="kicker reveal">03 · Бағыттар</p>
-        <h2 class="reveal">Қазақстан жері арқылы өткен жол</h2>
-        <p class="sub reveal">Жолдың негізгі тармақтары Жетісу мен Сырдария бойындағы қалалар арқылы өтті.</p>
-        <div class="map-box reveal">
-          <svg class="route-map" viewBox="0 0 1200 380" role="img" aria-label="Ұлы Жібек жолының сызбасы: Константинопольден Чанъаньға дейін">
-            <defs>
-              <linearGradient id="routeGrad" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="1140" y2="0">
-                <stop offset="0" stop-color="#765b2d"/>
-                <stop offset="0.5" stop-color="#e9bd68"/>
-                <stop offset="1" stop-color="#765b2d"/>
-              </linearGradient>
-            </defs>
-            <!-- Сырдария тармағы -->
-            <path class="map-line branch" d="M560 260 L500 200 L470 150 L440 110 L390 70"/>
-            <!-- Негізгі жол -->
-            <path class="map-line main" d="M60 260 H1140"/>
+<section class="sites" id="sites">
+  <h2>Таңдаулы қалалар</h2>
+  <div class="site-grid">
+    <article>
+      <h3>Отырар</h3>
+      <p>Сырдария бойындағы ірі сауда қаласы, ұлы ойшыл әл-Фарабидің туған өңірі.</p>
+    </article>
+    <article>
+      <h3>Түркістан</h3>
+      <p>Қожа Ахмет Ясауи кесенесі орналасқан түркі әлемінің рухани орталығы.</p>
+    </article>
+    <article>
+      <h3>Тараз</h3>
+      <p>Талас аңғарындағы көне сауда қаласы, 2000 жылдық тарихы бар.</p>
+    </article>
+  </div>
+</section>
 
-            <g class="nodes">
-              <g class="node"><circle cx="60" cy="260" r="7"/><text x="60" y="292">Константинополь</text></g>
-              <g class="node"><circle cx="170" cy="260" r="7"/><text x="170" y="318">Бағдат</text></g>
-              <g class="node"><circle cx="280" cy="260" r="7"/><text x="280" y="292">Мерв</text></g>
-              <g class="node"><circle cx="390" cy="260" r="7"/><text x="390" y="318">Самарқанд</text></g>
-              <g class="node"><circle cx="470" cy="260" r="7"/><text x="470" y="292">Шаш</text></g>
-              <g class="node kz"><circle cx="560" cy="260" r="9"/><text x="560" y="318">Испиджаб (Сайрам)</text></g>
-              <g class="node kz"><circle cx="650" cy="260" r="9"/><text x="650" y="292">Тараз</text></g>
-              <g class="node kz"><circle cx="730" cy="260" r="9"/><text x="730" y="318">Құлан</text></g>
-              <g class="node kz"><circle cx="820" cy="260" r="9"/><text x="820" y="292">Талхиз</text></g>
-              <g class="node kz"><circle cx="900" cy="260" r="9"/><text x="900" y="318">Қаялық</text></g>
-              <g class="node"><circle cx="990" cy="260" r="7"/><text x="990" y="292">Тұрфан</text></g>
-              <g class="node"><circle cx="1070" cy="260" r="7"/><text x="1070" y="318">Дунхуан</text></g>
-              <g class="node"><circle cx="1140" cy="260" r="7"/><text x="1140" y="292">Чанъань</text></g>
+<footer>
+  <h2>ЖІБЕК ЖОЛЫ</h2>
+  <p>Ұлы Жібек жолының Қазақстандағы тарихын зерттеуге арналған білім беру жобасы.</p>
+</footer>
 
-              <g class="node kz side"><circle cx="500" cy="200" r="9"/><text x="518" y="205">Отырар</text></g>
-              <g class="node kz side"><circle cx="470" cy="150" r="9"/><text x="488" y="155">Түркістан (Ясы)</text></g>
-              <g class="node kz side"><circle cx="440" cy="110" r="9"/><text x="458" y="115">Сауран</text></g>
-              <g class="node kz side"><circle cx="390" cy="70" r="9"/><text x="408" y="75">Сығанақ</text></g>
-            </g>
-
-            <text class="map-note" x="60" y="40" text-anchor="start">← Батыс · Жерорта теңізі</text>
-            <text class="map-note" x="1140" y="40" text-anchor="end">Шығыс · Қытай →</text>
-            <text class="map-note small" x="380" y="40" text-anchor="start">Сырдария тармағы → Дешті Қыпшақ, Еділ</text>
-          </svg>
-        </div>
-        <div class="legend reveal">
-          <span><i class="dot gold"></i> Қазақстан жеріндегі қалалар</span>
-          <span><i class="dot muted"></i> Басқа елдердегі қалалар</span>
-          <span class="note">* Сызба шартты, масштабсыз</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Қалалар -->
-    <section id="qalalar" class="slide light"data-title="Қалалар">
-      <div class="wrap">
-        <p class="kicker reveal">04 · Қалалар</p>
-        <h2 class="reveal">Жол бойындағы ұлы қалалар</h2>
-        <div class="cards">
-          <article class="card reveal">
-            <span class="tag">Сырдария</span>
-            <h3>Отырар</h3>
-            <p>Арыс пен Сырдария түйіскен жердегі ірі сауда қаласы. Ұлы ойшыл әл-Фарабидің туған өңірі. 1219–1220 жж. Шыңғыс хан әскеріне ерлікпен қарсы тұрды.</p>
-          </article>
-          <article class="card reveal">
-            <span class="tag">Тараз өңірі</span>
-            <h3>Тараз</h3>
-            <p>Жол бойындағы көне қалалардың бірі. 2002 жылы 2000 жылдығы тойланды. Қарахан және Айша бибі кесенелері — өңірдің атақты ескерткіштері.</p>
-          </article>
-          <article class="card reveal">
-            <span class="tag gold">ЮНЕСКО · 2003</span>
-            <h3>Түркістан (Ясы)</h3>
-            <p>Түркі әлемінің рухани орталығы. XIV ғасырдың соңында Әмір Темірдің бұйрығымен салынған Қожа Ахмет Ясауи кесенесі осында орналасқан.</p>
-          </article>
-          <article class="card reveal">
-            <span class="tag">Оңтүстік</span>
-            <h3>Испиджаб (Сайрам)</h3>
-            <p>Оңтүстік Қазақстандағы ең көне қалалардың бірі. Ортағасырда ірі сауда және қолөнер орталығы болды.</p>
-          </article>
-          <article class="card reveal">
-            <span class="tag">Сырдария</span>
-            <h3>Сығанақ</h3>
-            <p>XIV ғасырда Ақ Орданың астанасы болған қала. Дала мен отырықшы аймақтар арасындағы сауданың маңызды түйіні.</p>
-          </article>
-          <article class="card reveal">
-            <span class="tag">Сырдария</span>
-            <h3>Сауран</h3>
-            <p>Сырдария бойындағы бекініс-қала. Қорғаны мен қақпалары жақсы сақталған ортағасырлық ескерткіш.</p>
-          </article>
-          <article class="card reveal">
-            <span class="tag gold">ЮНЕСКО · 2014</span>
-            <h3>Талхиз (Талғар)</h3>
-            <p>Іле Алатауының етегіндегі ортағасырлық қала. Жетісу арқылы өткен тармақтағы маңызды сауда бекеті.</p>
-          </article>
-          <article class="card reveal">
-            <span class="tag gold">ЮНЕСКО · 2014</span>
-            <h3>Қаялық</h3>
-            <p>Жетісудың ірі сауда қаласы. 1253 жылы мұнда фламанд саяхатшысы Гильом де Рубрук болып, ол туралы жазып қалдырған.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Тауарлар мен идеялар -->
-    <section id="tauar" class="slide" data-title="Тауарлар">
-      <div class="wrap">
-        <p class="kicker reveal">05 · Алмасу</p>
-        <h2 class="reveal">Тауарлар мен идеялар алмасуы</h2>
-        <div class="exchange">
-          <div class="ex-col reveal">
-            <h3><span class="arrow">→</span> Шығыстан батысқа</h3>
-            <ul class="chips">
-              <li>Жібек</li><li>Фарфор</li><li>Қағаз</li><li>Шай</li><li>Дәмдеуіштер</li><li>Лак бұйымдары</li>
-            </ul>
-          </div>
-          <div class="ex-col reveal">
-            <h3><span class="arrow">←</span> Батыстан шығысқа</h3>
-            <ul class="chips">
-              <li>Шыны бұйымдар</li><li>Алтын, күміс</li><li>Жүзім</li><li>Кілемдер</li><li>Әшекейлер</li>
-            </ul>
-          </div>
-          <div class="ex-col reveal">
-            <h3><span class="arrow">◆</span> Қазақ даласынан</h3>
-            <ul class="chips">
-              <li>Жылқы</li><li>Тері мен жүн</li><li>Мал</li><li>Металл бұйымдары</li><li>Аң терісі</li>
-            </ul>
-          </div>
-        </div>
-        <div class="ideas">
-          <div class="idea reveal"><span class="icon">☸</span><h4>Діндер</h4><p>Буддизм, ислам, христиандық (несториандық) және манихейлік жол бойымен тарады.</p></div>
-          <div class="idea reveal"><span class="icon">✦</span><h4>Ғылым</h4><p>Астрономия, математика, медицина саласындағы білім елден елге жетті.</p></div>
-          <div class="idea reveal"><span class="icon">⚙</span><h4>Технология</h4><p>Қағаз жасау, жібек өндіру тәсілдері мен жаңа қолөнер әдістері тарады.</p></div>
-          <div class="idea reveal"><span class="icon">♫</span><h4>Мәдениет</h4><p>Музыка аспаптары, сәулет өнері, тағам мәдениеті мен тілдер өзара байыды.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Тұлғалар -->
-    <section id="tulgalar" class="slide light"data-title="Тұлғалар">
-      <div class="wrap">
-        <p class="kicker reveal">06 · Тұлғалар</p>
-        <h2 class="reveal">Жолмен байланысты тұлғалар</h2>
-        <div class="people">
-          <article class="person reveal">
-            <div class="avatar">ЧЦ</div>
-            <h3>Чжан Цянь</h3>
-            <span class="dates">б.з.д. II ғ.</span>
-            <p>Хань әулетінің елшісі. Оның батысқа сапары Жібек жолының ашылуына негіз болды.</p>
-          </article>
-          <article class="person reveal">
-            <div class="avatar">ӘФ</div>
-            <h3>Әбу Насыр әл-Фараби</h3>
-            <span class="dates">870–950</span>
-            <p>«Екінші ұстаз» атанған ұлы ойшыл, философ, музыка теоретигі. Отырар (Фараб) өңірінде туған.</p>
-          </article>
-          <article class="person reveal">
-            <div class="avatar">ҚЯ</div>
-            <h3>Қожа Ахмет Ясауи</h3>
-            <span class="dates">XII ғ.</span>
-            <p>Сопы ақын, «Диуани хикмет» авторы. Оның арқасында Ясы (Түркістан) рухани орталыққа айналды.</p>
-          </article>
-          <article class="person reveal">
-            <div class="avatar">МП</div>
-            <h3>Марко Поло</h3>
-            <span class="dates">1254–1324</span>
-            <p>Венециялық саяхатшы. Жібек жолы арқылы Қытайға барып, кітабында Шығыс елдерін сипаттады.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Бүгін -->
-    <section id="buginI" class="slide" data-title="Бүгін">
-      <div class="wrap">
-        <p class="kicker reveal">07 · Бүгінгі күн</p>
-        <h2 class="reveal">Жаңа Жібек жолы және Қазақстан</h2>
-        <p class="sub reveal">Бүгін Қазақстан Еуропа мен Азияны жалғайтын транзиттік көпір рөлін қайта атқаруда.</p>
-        <div class="modern">
-          <div class="m-card reveal">
-            <span class="m-year">2013</span>
-            <h3>«Бір белдеу — бір жол»</h3>
-            <p>Си Цзиньпин Астанадағы Назарбаев университетінде «Жібек жолы экономикалық белдеуі» бастамасын жариялады.</p>
-          </div>
-          <div class="m-card reveal">
-            <span class="m-year">2014</span>
-            <h3>«Нұрлы жол»</h3>
-            <p>Көлік-логистика инфрақұрылымын дамытуға арналған мемлекеттік бағдарлама қабылданды.</p>
-          </div>
-          <div class="m-card reveal">
-            <span class="m-year">Қорғас</span>
-            <h3>«Шығыс қақпасы»</h3>
-            <p>Қытаймен шекарадағы құрғақ порт пен арнайы экономикалық аймақ — заманауи «керуен сарайы».</p>
-          </div>
-          <div class="m-card reveal">
-            <span class="m-year">Автожол</span>
-            <h3>Батыс Еуропа — Батыс Қытай</h3>
-            <p>Қазақстан арқылы өтетін халықаралық автодәліз ежелгі жолдың бағытын жалғастырады.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. Сынақ -->
-    <section id="quiz" class="slide light"data-title="Сынақ">
-      <div class="wrap narrow">
-        <p class="kicker reveal">08 · Сынақ</p>
-        <h2 class="reveal">Өзіңізді тексеріңіз</h2>
-        <div class="quiz-box reveal" id="quiz-box">
-          <div class="quiz-head">
-            <span id="q-count">1 / 5</span>
-            <span id="q-score">Ұпай: 0</span>
-          </div>
-          <h3 id="q-text"></h3>
-          <div class="answers" id="q-answers"></div>
-          <button class="btn small" id="q-next" hidden>Келесі сұрақ →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. Қорытынды -->
-    <section id="qorytyndy" class="slide final" data-title="Қорытынды">
-      <div class="wrap narrow center">
-        <p class="kicker reveal">Қорытынды</p>
-        <h2 class="reveal">Жол — өркениеттер көпірі</h2>
-        <p class="big-text reveal">
-          Ұлы Жібек жолы Қазақстан жерінде қалалардың өсуіне, сауда мен қолөнердің дамуына,
-          түрлі мәдениеттер мен діндердің тоғысуына ықпал етті. Бүгін бұл мұра ЮНЕСКО тізімінде
-          қорғалып, ал ежелгі бағыттар жаңа көлік дәліздері ретінде қайта жандануда.
-        </p>
-        <svg class="ornament reveal" viewBox="0 0 120 40" aria-hidden="true"><use href="#ornament"/></svg>
-        <p class="thanks reveal">Назарларыңызға рахмет!</p>
-        <details class="sources reveal">
-          <summary>Пайдаланылған әдебиеттер</summary>
-          <ul>
-            <li>ЮНЕСКО: «Silk Roads: the Routes Network of Chang'an-Tianshan Corridor» (whc.unesco.org/en/list/1442)</li>
-            <li>Қазақстан тарихы: мектеп және ЖОО оқулықтары</li>
-            <li>Байпақов К. М. Ұлы Жібек жолы бойындағы ортағасырлық қалалар туралы еңбектері</li>
-          </ul>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <h2>ЖІБЕК ЖОЛЫ</h2>
-    <p>Ұлы Жібек жолының тарихына арналған оқу жобасы · Қазақстан тарихы</p>
-    <p class="keys">Слайдтарды ← → пернелерімен немесе кликермен ауыстырыңыз · F — толық экран</p>
-  </footer>
-
-  <!-- Қошқар мүйіз ою-өрнегі -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="ornament" viewBox="0 0 120 40">
-      <path d="M60 38 C60 20 46 7 32 11 C21 14 21 29 32 29 C39 29 41 22 36 20
-               M60 38 C60 20 74 7 88 11 C99 14 99 29 88 29 C81 29 79 22 84 20
-               M10 20 H22 M98 20 H110"
-            fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-    </symbol>
-  </svg>
-
-  <script src="script.js"></script>
 </body>
 </html>

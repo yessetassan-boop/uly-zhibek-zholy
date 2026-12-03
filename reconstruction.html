@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11110e">
+  <title>ЖІБЕК ЖОЛЫ — 3D реконструкциялар</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #11110e;
+      --panel: #17160f;
+      --gold: #e9bd68;
+      --gold2: #d9b66d;
+      --line: #3a3427;
+      --line2: #765b2d;
+      --text: #f2e6ce;
+      --muted: #a9a18f;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, sans-serif; display: flex; flex-direction: column; }
+
+    .top {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 14px 3%; border-bottom: 1px solid var(--line);
+    }
+    .back {
+      justify-self: start; padding: 8px 14px; border: 1px solid var(--line2); border-radius: 6px;
+      color: var(--text); text-decoration: none; font-size: 13px;
+    }
+    .back:hover { border-color: var(--gold); color: var(--gold); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: bold; letter-spacing: 2px; }
+    .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); font: bold 15px Georgia, serif; }
+    .top-title { justify-self: end; color: var(--muted); font-size: 11px; letter-spacing: 3px; }
+
+    .app { flex: 1; display: grid; grid-template-columns: 270px minmax(0, 1fr) 290px; min-height: 620px; }
+
+    .left, .right { padding: 22px 20px; background: var(--panel); overflow-y: auto; }
+    .left { border-right: 1px solid var(--line); }
+    .right { border-left: 1px solid var(--line); }
+
+    .label { color: var(--gold2); font-size: 10px; letter-spacing: 3px; margin: 18px 0 10px; }
+    .label:first-child { margin-top: 0; }
+    .left h1 { margin: 0 0 6px; color: var(--gold); font: bold 24px Georgia, serif; }
+    .sub { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .divider { height: 1px; background: var(--line); margin: 18px 0; }
+
+    .stage {
+      display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; margin-bottom: 8px;
+      background: transparent; border: 1px solid var(--line); border-radius: 8px; color: var(--text);
+      text-align: left; cursor: pointer; font-size: 13px; transition: 0.2s;
+    }
+    .stage:hover { border-color: var(--gold2); }
+    .stage.active { background: rgba(233,189,104,0.12); border-color: var(--gold); color: var(--gold); }
+    .num { width: 24px; height: 24px; flex: 0 0 24px; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 50%; color: var(--gold); font-size: 11px; }
+
+    .viewer { position: relative; min-width: 0; background: radial-gradient(ellipse at 50% 40%, #2a2418, #0d0d0a 75%); overflow: hidden; }
+    .viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .viewer-title { position: absolute; top: 18px; left: 0; right: 0; text-align: center; pointer-events: none; z-index: 2; }
+    .viewer-title h2 { margin: 0; color: var(--gold); font: bold clamp(18px, 2vw, 24px) Georgia, serif; }
+    .viewer-title p { margin: 4px 0 8px; color: var(--muted); font-size: 12px; }
+    .badge { display: inline-block; padding: 3px 9px; border: 1px solid var(--line2); border-radius: 4px; color: var(--gold2); font-size: 10px; letter-spacing: 2px; background: rgba(17,17,14,0.7); }
+
+    .controls {
+      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2;
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      background: rgba(17,17,14,0.88); border: 1px solid var(--line2); border-radius: 10px;
+    }
+    .ctrl { width: 34px; height: 34px; border: 1px solid var(--line2); border-radius: 6px; background: transparent; color: var(--gold); cursor: pointer; font-size: 16px; }
+    .ctrl:hover, .ctrl.on { background: rgba(233,189,104,0.15); border-color: var(--gold); }
+    .ctrl-text { color: var(--muted); font-size: 10px; letter-spacing: 2px; padding: 0 6px; }
+
+    .load-error {
+      display: none; position: absolute; inset: 0; z-index: 3; place-items: center; text-align: center; padding: 30px;
+      color: var(--text); background: rgba(13,13,10,0.92); font-size: 14px; line-height: 1.7;
+    }
+    .load-error.show { display: grid; }
+
+    .arc { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line2); border-radius: 10px; margin-bottom: 16px; }
+    .robot { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: rgba(233,189,104,0.15); color: var(--gold); font-size: 20px; }
+    .online { color: #8fcf7a; font-size: 10px; letter-spacing: 2px; margin-top: 3px; }
+    .info { padding: 14px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; background: rgba(255,255,255,0.015); }
+    .info h3 { margin: 0 0 8px; color: var(--gold); font: bold 15px Georgia, serif; }
+    .info p, .info li { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 0; }
+    .info ul { margin: 0; padding-left: 16px; }
+    .info li b { color: var(--text); }
+
+    @media (max-width: 1050px) {
+      .app { grid-template-columns: 1fr; }
+      .viewer { height: 520px; order: -1; }
+      .left, .right { border: 0; border-top: 1px solid var(--line); }
+      .top { grid-template-columns: auto 1fr; }
+      .top-title { display: none; }
+      .brand { justify-self: end; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <a class="back" href="explore.html">← Бөлімдерге</a>
+    <a class="brand" href="explore.html"><span class="brand-mark">Ж</span><span>ЖІБЕК ЖОЛЫ <span style="color:var(--muted);font-weight:400">3D</span></span></a>
+    <div class="top-title">360° · 3D РЕКОНСТРУКЦИЯ</div>
+  </header>
+
+  <main class="app">
+    <aside class="left">
+      <div class="label">ЗЕРТТЕУ НЫСАНЫ</div>
+      <h1 id="objectName">Ясауи кесенесі</h1>
+      <div class="sub" id="objectSub">Түркістан · XIV ғасырдың соңы · ЮНЕСКО (2003)</div>
+
+      <div class="label">РЕКОНСТРУКЦИЯНЫ ТАҢДАУ</div>
+      <button class="stage active" data-model="yasawi"><span class="num">1</span><span>Қожа Ахмет Ясауи кесенесі</span></button>
+      <button class="stage" data-model="caravan"><span class="num">2</span><span>Керуен сарай</span></button>
+
+      <div class="divider"></div>
+      <div class="label">КӨРІНІСТЕР</div>
+      <button class="stage" data-view="full"><span class="num">1</span><span>Толық модель</span></button>
+      <button class="stage" data-view="close"><span class="num">2</span><span>Жақыннан қарау</span></button>
+      <button class="stage" data-view="top"><span class="num">3</span><span>Жоғарыдан қарау</span></button>
+
+      <div class="divider"></div>
+      <div class="label">БАСҚАРУ</div>
+      <button class="stage" id="fsBtn"><span class="num">⛶</span><span>Толық экран</span></button>
+      <p class="sub" style="margin-top:16px">Кеңес: модельді тышқанмен сүйреп айналдыр. Дөңгелекпен жақындатып немесе алыстатуға болады.</p>
+    </aside>
+
+    <section class="viewer" id="viewer">
+      <div class="viewer-title">
+        <h2 id="viewerTitle">Қожа Ахмет Ясауи кесенесі</h2>
+        <p id="viewerDescription">Кесененің шартты оқу реконструкциясы</p>
+        <span class="badge">3D MODEL · ЖІБЕК ЖОЛЫ</span>
+      </div>
+      <div class="load-error" id="loadError">3D көрініс жүктелмеді.<br>Интернет байланысын тексеріп, бетті қайта жүктеңіз.</div>
+      <div class="controls">
+        <button class="ctrl" id="resetBtn" title="Бастапқы көрініс">↻</button>
+        <span class="ctrl-text">360° АЙНАЛДЫРУ</span>
+        <button class="ctrl" id="zoomOutBtn" title="Кішірейту">−</button>
+        <button class="ctrl" id="zoomInBtn" title="Үлкейту">+</button>
+        <button class="ctrl on" id="rotateBtn" title="Автоматты айналдыру">⟳</button>
+        <button class="ctrl" id="fsBtn2" title="Толық экран">⛶</button>
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="arc"><div class="robot">✦</div><div><b>ЖІБЕК ЖОЛЫ</b><div class="online">● 3D ЗЕРТХАНА</div></div></div>
+      <div class="info">
+        <h3>Нысан туралы</h3>
+        <p id="aboutText"></p>
+      </div>
+      <div class="info">
+        <h3>Модельдің ерекшеліктері</h3>
+        <ul id="featureList"></ul>
+      </div>
+      <div class="info">
+        <h3>Ескерту</h3>
+        <p>Бұл — оқу мақсатындағы шартты реконструкция. Пішіндер мен өлшемдер жеңілдетілген, нақты сәулеттік сызбаны толық қайталамайды.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const INFO = {
+      yasawi: {
+        name: 'Ясауи кесенесі',
+        sub: 'Түркістан · XIV ғасырдың соңы · ЮНЕСКО (2003)',
+        title: 'Қожа Ахмет Ясауи кесенесі',
+        desc: 'Кесененің шартты оқу реконструкциясы',
+        about: 'Кесене XIV ғасырдың соңында Әмір Темірдің бұйрығымен Қожа Ахмет Ясауидің қабірінің басына салына бастады. Ол — Орталық Азиядағы ең ірі ортағасырлық күмбезді ғимараттардың бірі.',
+        features: [
+          '<b>Биік портал</b> — бас кіреберіс доғасы',
+          '<b>Көгілдір күмбез</b> — қабір үстіндегі қырлы күмбез',
+          '<b>Бұрыштағы мұнаралар</b> — порталдың екі жағында',
+          '<b>Өрнекті белдеулер</b> — сырлы кірпіш әшекейі'
+        ]
+      },
+      caravan: {
+        name: 'Керуен сарай',
+        sub: 'Жібек жолы бойындағы аялдама · шартты үлгі',
+        title: 'Жібек жолы бойындағы керуен сарай',
+        desc: 'Саудагерлер түнеген бекіністі ауланың шартты моделі',
+        about: 'Керуен сарай — жол бойында бір күндік жол сайын салынған бекіністі аула. Мұнда саудагерлер түнеп, түйелерін суарып, тауарларын қоймада сақтаған.',
+        features: [
+          '<b>Бекініс қабырғалар</b> — төрт бұрышында мұнаралар',
+          '<b>Кіреберіс портал</b> — керуен кіретін жалғыз қақпа',
+          '<b>Ішкі бөлмелер</b> — ауланы айнала орналасқан',
+          '<b>Құдық</b> — ауланың ортасында',
+          '<b>Керуен</b> — жүк артқан түйелер'
+        ]
+      }
+    };
+
+    const viewer = document.getElementById('viewer');
+
+    try {
+      /* ===== Сахна ===== */
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      viewer.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0x15130e, 220, 480);
+
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 2000);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.minDistance = 25;
+      controls.maxDistance = 320;
+      controls.maxPolarAngle = Math.PI * 0.495;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 0.8;
+
+      scene.add(new THREE.HemisphereLight(0xfff1d6, 0x3a2d1c, 0.9));
+      const sun = new THREE.DirectionalLight(0xffe2b0, 2.2);
+      sun.position.set(80, 120, 60);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      Object.assign(sun.shadow.camera, { left: -120, right: 120, top: 120, bottom: -120, near: 10, far: 400 });
+      scene.add(sun);
+
+      const ground = new THREE.Mesh(
+        new THREE.CircleGeometry(260, 64),
+        new THREE.MeshStandardMaterial({ color: 0x8a6c45, roughness: 1 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      const grid = new THREE.GridHelper(400, 40, 0xe9bd68, 0x6b5432);
+      grid.material.opacity = 0.12;
+      grid.material.transparent = true;
+      grid.position.y = 0.05;
+      scene.add(grid);
+
+      /* ===== Материалдар ===== */
+      const M = {
+        brick: new THREE.MeshStandardMaterial({ color: 0xc19a66, roughness: 0.92 }),
+        brickDark: new THREE.MeshStandardMaterial({ color: 0x9c7848, roughness: 0.95 }),
+        tile: new THREE.MeshStandardMaterial({ color: 0x2aa3a0, roughness: 0.35, metalness: 0.1, flatShading: true }),
+        tileDark: new THREE.MeshStandardMaterial({ color: 0x1f6f80, roughness: 0.4 }),
+        recess: new THREE.MeshStandardMaterial({ color: 0x2b2117, roughness: 1 }),
+        wood: new THREE.MeshStandardMaterial({ color: 0x5a3d22, roughness: 1 }),
+        water: new THREE.MeshStandardMaterial({ color: 0x3f7f8c, roughness: 0.15, metalness: 0.2 }),
+        camel: new THREE.MeshStandardMaterial({ color: 0xb98a55, roughness: 1 }),
+        cloth: new THREE.MeshStandardMaterial({ color: 0x9e3b2b, roughness: 0.9 }),
+        cloth2: new THREE.MeshStandardMaterial({ color: 0x2f5d8a, roughness: 0.9 })
+      };
+
+      const add = (group, geo, mat, x, y, z, opts = {}) => {
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(x, y, z);
+        if (opts.rx) m.rotation.x = opts.rx;
+        if (opts.ry) m.rotation.y = opts.ry;
+        if (opts.rz) m.rotation.z = opts.rz;
+        if (opts.sy) m.scale.y = opts.sy;
+        m.castShadow = true;
+        m.receiveShadow = true;
+        group.add(m);
+        return m;
+      };
+
+      function pointedArch(w, h) {
+        const s = new THREE.Shape();
+        const r = w / 2;
+        s.moveTo(-r, 0);
+        s.lineTo(-r, h * 0.62);
+        s.quadraticCurveTo(-r, h * 0.92, 0, h);
+        s.quadraticCurveTo(r, h * 0.92, r, h * 0.62);
+        s.lineTo(r, 0);
+        s.lineTo(-r, 0);
+        return new THREE.ExtrudeGeometry(s, { depth: 0.8, bevelEnabled: false });
+      }
+
+      /* ===== 1. Ясауи кесенесі ===== */
+      function buildYasawi() {
+        const g = new THREE.Group();
+        // Негізгі ғимарат
+        add(g, new THREE.BoxGeometry(40, 18, 54), M.brick, 0, 9, -6);
+        // Портал
+        add(g, new THREE.BoxGeometry(46, 36, 10), M.brick, 0, 18, 24);
+        // Порталдағы доға
+        const arch = add(g, pointedArch(20, 30), M.recess, 0, 0, 28.8);
+        arch.castShadow = false;
+        // Доға жиегі
+        add(g, new THREE.BoxGeometry(24, 1.2, 1), M.tile, 0, 31.5, 29.5);
+        // Бұрыштағы мұнаралар
+        [-23, 23].forEach((x) => {
+          add(g, new THREE.CylinderGeometry(2.8, 3.4, 36, 20), M.brickDark, x, 18, 29);
+          add(g, new THREE.CylinderGeometry(3.5, 3.5, 1.2, 20), M.tile, x, 30, 29);
+        });
+        // Порталдан шығып тұрған бөренелер (аяқталмаған портал)
+        for (let i = -3; i <= 3; i++) {
+          add(g, new THREE.CylinderGeometry(0.35, 0.35, 4, 8), M.wood, i * 5.5, 33, 30, { rx: Math.PI / 2 });
+        }
+        // Сырлы белдеулер
+        add(g, new THREE.BoxGeometry(40.4, 1.4, 54.4), M.tile, 0, 15, -6);
+        add(g, new THREE.BoxGeometry(46.4, 1.4, 10.4), M.tile, 0, 26, 24);
+        // Үлкен зал күмбезі (кірпіш)
+        add(g, new THREE.CylinderGeometry(11, 11, 4, 32), M.brickDark, 0, 20, 6);
+        add(g, new THREE.SphereGeometry(11, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M.brick, 0, 22, 6, { sy: 0.75 });
+        // Көгілдір қырлы күмбез
+        add(g, new THREE.CylinderGeometry(8.5, 8.5, 7, 24), M.brick, 0, 21.5, -20);
+        add(g, new THREE.CylinderGeometry(8.7, 8.7, 1.2, 24), M.tileDark, 0, 24.5, -20);
+        const dome = add(g, new THREE.SphereGeometry(8.5, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), M.tile, 0, 25, -20, { sy: 1.35 });
+        add(g, new THREE.ConeGeometry(0.6, 4, 8), M.brickDark, 0, 38.5, -20);
+        // Кіші күмбездер
+        [[-13, -1], [13, -1], [-13, -24], [13, -24]].forEach(([x, z]) => {
+          add(g, new THREE.CylinderGeometry(4, 4, 2, 16), M.brickDark, x, 19, z);
+          add(g, new THREE.SphereGeometry(4, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), M.brick, x, 20, z);
+        });
+        // Бүйір қабырғадағы терезе-доғалар
+        [-1, 1].forEach((side) => {
+          for (let i = 0; i < 5; i++) {
+            const a = add(g, pointedArch(4, 8), M.recess, side * 20.05, 3, -26 + i * 9, { ry: side * Math.PI / 2 });
+            a.castShadow = false;
+          }
+        });
+        // Платформа
+        add(g, new THREE.BoxGeometry(56, 1.2, 76), M.brickDark, 0, 0.6, -2);
+        return g;
+      }
+
+      /* ===== 2. Керуен сарай ===== */
+      function buildCamel(color) {
+        const c = new THREE.Group();
+        const mat = color || M.camel;
+        add(c, new THREE.BoxGeometry(5, 2.4, 1.8), mat, 0, 5, 0);
+        add(c, new THREE.SphereGeometry(1.3, 12, 8), mat, -0.4, 6.4, 0);
+        add(c, new THREE.CylinderGeometry(0.45, 0.6, 3.4, 8), mat, 3, 6.6, 0, { rz: -0.6 });
+        add(c, new THREE.BoxGeometry(1.6, 0.8, 0.8), mat, 4.3, 8.1, 0);
+        [[-1.8, 0.6], [-1.8, -0.6], [1.8, 0.6], [1.8, -0.6]].forEach(([x, z]) =>
+          add(c, new THREE.CylinderGeometry(0.28, 0.25, 4, 6), mat, x, 2, z));
+        // Жүк
+        add(c, new THREE.BoxGeometry(1.4, 1.4, 1.2), M.cloth, -0.4, 6.3, 1.4);
+        add(c, new THREE.BoxGeometry(1.4, 1.4, 1.2), M.cloth2, -0.4, 6.3, -1.4);
+        return c;
+      }
+
+      function buildCaravanserai() {
+        const g = new THREE.Group();
+        const S = 60, H = 10, T = 3;
+        // Қабырғалар
+        add(g, new THREE.BoxGeometry(S, H, T), M.brick, 0, H / 2, -S / 2);
+        add(g, new THREE.BoxGeometry(T, H, S), M.brick, -S / 2, H / 2, 0);
+        add(g, new THREE.BoxGeometry(T, H, S), M.brick, S / 2, H / 2, 0);
+        add(g, new THREE.BoxGeometry(21, H, T), M.brick, -19.5, H / 2, S / 2);
+        add(g, new THREE.BoxGeometry(21, H, T), M.brick, 19.5, H / 2, S / 2);
+        // Белдеу
+        add(g, new THREE.BoxGeometry(S + 0.4, 0.8, T + 0.4), M.tileDark, 0, H - 1.2, -S / 2);
+        add(g, new THREE.BoxGeometry(T + 0.4, 0.8, S + 0.4), M.tileDark, -S / 2, H - 1.2, 0);
+        add(g, new THREE.BoxGeometry(T + 0.4, 0.8, S + 0.4), M.tileDark, S / 2, H - 1.2, 0);
+        // Бұрыштағы мұнаралар
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+          add(g, new THREE.CylinderGeometry(4.2, 4.8, 13, 18), M.brickDark, sx * S / 2, 6.5, sz * S / 2);
+          add(g, new THREE.SphereGeometry(4.2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.brick, sx * S / 2, 13, sz * S / 2, { sy: 0.6 });
+        });
+        // Кіреберіс портал
+        add(g, new THREE.BoxGeometry(18, 16, 6), M.brick, 0, 8, S / 2);
+        const gate = add(g, pointedArch(8, 12), M.recess, 0, 0, S / 2 + 2.6);
+        gate.castShadow = false;
+        add(g, new THREE.BoxGeometry(18.4, 1, 6.4), M.tile, 0, 14.5, S / 2);
+        // Ішкі бөлмелер (доғалы есіктер)
+        const inner = S / 2 - T / 2 - 0.45;
+        for (let i = -4; i <= 4; i++) {
+          if (Math.abs(i) <= 1) continue;
+          [[0, -inner, 0], [0, inner, Math.PI]].forEach(([_, z, ry]) => {
+            const a = add(g, pointedArch(3.2, 6), M.recess, i * 6, 0, z, { ry });
+            a.castShadow = false;
+          });
+        }
+        for (let i = -4; i <= 4; i++) {
+          [[-inner, Math.PI / 2], [inner, -Math.PI / 2]].forEach(([x, ry]) => {
+            const a = add(g, pointedArch(3.2, 6), M.recess, x, 0, i * 6, { ry });
+            a.castShadow = false;
+          });
+        }
+        // Құдық
+        add(g, new THREE.CylinderGeometry(4.6, 4.6, 1.4, 24), M.brickDark, 0, 0.7, 0);
+        add(g, new THREE.CylinderGeometry(3.8, 3.8, 0.4, 24), M.water, 0, 1.3, 0);
+        // Аула едені
+        const floor = add(g, new THREE.BoxGeometry(S - 3, 0.2, S - 3), M.brickDark, 0, 0.1, 0);
+        floor.castShadow = false;
+        // Керуен
+        [[-8, 44, 0.2], [2, 50, 0.15], [12, 56, 0.1]].forEach(([x, z, r]) => {
+          const camel = buildCamel();
+          camel.position.set(x, 0, z);
+          camel.rotation.y = Math.PI / 2 + r;
+          g.add(camel);
+        });
+        // Тауар жәшіктері
+        [[-12, 22], [-9, 22], [12, 22], [9.5, 24]].forEach(([x, z], i) =>
+          add(g, new THREE.BoxGeometry(2.4, 2.4, 2.4), i % 2 ? M.cloth : M.wood, x, 1.2, z));
+        return g;
+      }
+
+      const MODELS = { yasawi: buildYasawi(), caravan: buildCaravanserai() };
+      Object.values(MODELS).forEach((m) => { m.visible = false; scene.add(m); });
+
+      const VIEWS = {
+        yasawi: {
+          full: { pos: [120, 72, 135], target: [0, 14, 0] },
+          close: { pos: [0, 20, 78], target: [0, 18, 24] },
+          top: { pos: [0, 170, 0.1], target: [0, 0, 0] }
+        },
+        caravan: {
+          full: { pos: [100, 70, 110], target: [0, 6, 8] },
+          close: { pos: [26, 14, 82], target: [0, 6, 36] },
+          top: { pos: [0, 180, 0.1], target: [0, 0, 0] }
+        }
+      };
+
+      let current = 'yasawi';
+      let anim = null;
+
+      function flyTo(view, instant = false) {
+        const v = VIEWS[current][view];
+        const fromPos = camera.position.clone();
+        const fromTarget = controls.target.clone();
+        const toPos = new THREE.Vector3(...v.pos);
+        const toTarget = new THREE.Vector3(...v.target);
+        if (instant) {
+          camera.position.copy(toPos);
+          controls.target.copy(toTarget);
+          return;
+        }
+        const start = performance.now();
+        anim = (now) => {
+          const t = Math.min((now - start) / 1100, 1);
+          const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          camera.position.lerpVectors(fromPos, toPos, e);
+          controls.target.lerpVectors(fromTarget, toTarget, e);
+          if (t >= 1) anim = null;
+        };
+      }
+
+      function selectModel(name) {
+        current = name;
+        Object.entries(MODELS).forEach(([k, m]) => { m.visible = k === name; });
+        const info = INFO[name];
+        document.getElementById('objectName').textContent = info.name;
+        document.getElementById('objectSub').textContent = info.sub;
+        document.getElementById('viewerTitle').textContent = info.title;
+        document.getElementById('viewerDescription').textContent = info.desc;
+        document.getElementById('aboutText').textContent = info.about;
+        document.getElementById('featureList').innerHTML = info.features.map((f) => `<li>${f}</li>`).join('');
+        document.querySelectorAll('[data-model]').forEach((b) => b.classList.toggle('active', b.dataset.model === name));
+        flyTo('full', true);
+      }
+
+      /* ===== Басқару ===== */
+      document.querySelectorAll('[data-model]').forEach((b) => b.addEventListener('click', () => selectModel(b.dataset.model)));
+      document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => flyTo(b.dataset.view)));
+      document.getElementById('resetBtn').addEventListener('click', () => flyTo('full'));
+
+      const zoom = (k) => {
+        const dir = camera.position.clone().sub(controls.target);
+        const len = THREE.MathUtils.clamp(dir.length() * k, controls.minDistance, controls.maxDistance);
+        camera.position.copy(controls.target).add(dir.setLength(len));
+      };
+      document.getElementById('zoomInBtn').addEventListener('click', () => zoom(0.8));
+      document.getElementById('zoomOutBtn').addEventListener('click', () => zoom(1.25));
+
+      const rotateBtn = document.getElementById('rotateBtn');
+      rotateBtn.addEventListener('click', () => {
+        controls.autoRotate = !controls.autoRotate;
+        rotateBtn.classList.toggle('on', controls.autoRotate);
+      });
+
+      const toggleFs = () => {
+        if (!document.fullscreenElement) viewer.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      };
+      document.getElementById('fsBtn').addEventListener('click', toggleFs);
+      document.getElementById('fsBtn2').addEventListener('click', toggleFs);
+
+      /* ===== Өлшем және анимация ===== */
+      function resize() {
+        const w = viewer.clientWidth, h = viewer.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      new ResizeObserver(resize).observe(viewer);
+      resize();
+
+      selectModel('yasawi');
+
+      renderer.setAnimationLoop((now) => {
+        if (anim) anim(now);
+        controls.update();
+        renderer.render(scene, camera);
+      });
+    } catch (err) {
+      console.error(err);
+      document.getElementById('loadError').classList.add('show');
+    }
+  </script>
+  <script>
+    // three.js жүктелмесе, ескерту көрсету
+    setTimeout(() => {
+      if (!document.querySelector('#viewer canvas')) document.getElementById('loadError').classList.add('show');
+    }, 8000);
+  </script>
+</body>
+</html>

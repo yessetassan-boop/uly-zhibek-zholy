@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отырар — ЖІБЕК ЖОЛЫ</title>
+  <style>
+    :root {
+      --bg: #11120f;
+      --gold: #e9bd68;
+      --gold2: #d9b66d;
+      --line: #765b2d;
+      --text: #f2e6ce;
+      --muted: #c6c0b4;
+    }
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, sans-serif; }
+
+    .back-row { padding: 14px 6%; border-bottom: 1px solid var(--line); }
+    .back-button {
+      display: inline-block; padding: 11px 16px; border: 1px solid var(--gold);
+      border-radius: 5px; background: #dfbb70; color: #17140e; font-weight: 700; text-decoration: none;
+    }
+    .back-button:hover { background: #edcc87; }
+
+    .hero {
+      padding: 70px 6% 60px;
+      background:
+        linear-gradient(90deg, rgba(17,18,15,0.96), rgba(17,18,15,0.82)),
+        repeating-linear-gradient(90deg, rgba(233,189,104,0.04) 0 1px, transparent 1px 90px),
+        url("https://images.unsplash.com/photo-1742497457950-6dd3236ee54d?auto=format&fit=crop&w=1800&q=70");
+      background-size: cover; background-position: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow { color: var(--gold2); font-size: 12px; letter-spacing: 4px; }
+    .hero h1 {
+      margin: 18px 0 14px; color: var(--gold);
+      font: bold clamp(48px, 8vw, 96px)/1 Georgia, serif; letter-spacing: 3px;
+    }
+    .hero p { margin: 0; color: #e0d8c9; font-size: 16px; }
+
+    .layout {
+      display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 0;
+      max-width: 1600px; margin: 0 auto;
+    }
+    .main { padding: 30px 3% 50px 6%; min-width: 0; }
+
+    .wiki-article {
+      height: 640px; overflow-y: auto; padding: 26px 32px 30px;
+      background: linear-gradient(135deg, #1b1914, #12120f);
+      border: 1px solid var(--line); border-radius: 12px;
+      scrollbar-width: thin; scrollbar-color: #d9b66d #191914;
+    }
+    .wiki-article::-webkit-scrollbar { width: 8px; }
+    .wiki-article::-webkit-scrollbar-track { background: #191914; }
+    .wiki-article::-webkit-scrollbar-thumb { background: #d9b66d; border-radius: 8px; }
+
+    .wiki-topline {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid #39352b; margin-bottom: 22px;
+    }
+    .section-kicker { color: var(--gold2); font-size: 11px; letter-spacing: 3px; }
+    .wiki-language {
+      color: var(--text); font-size: 11px; letter-spacing: 1px; padding: 4px 9px;
+      border: 1px solid var(--line); border-radius: 4px;
+    }
+    .wiki-article h2 { margin: 0 0 12px; color: var(--gold); font: bold clamp(28px, 3vw, 40px) Georgia, serif; }
+    .wiki-lead { color: var(--text); font-size: 15px; line-height: 1.75; margin: 0; }
+    .wiki-rule { height: 1px; background: var(--line); margin: 22px 0; }
+    .wiki-article h3 { color: var(--gold); font: bold 22px Georgia, serif; margin: 26px 0 10px; }
+    .wiki-article p, .wiki-article li { color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .wiki-article p { margin: 0 0 12px; }
+    .wiki-article b { color: var(--text); }
+    .wiki-article ul { padding-left: 20px; }
+    .wiki-article a { color: var(--gold); }
+
+    .facts {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0;
+    }
+    .fact {
+      padding: 14px; border: 1px solid var(--line); border-radius: 8px;
+      background: rgba(233,189,104,0.04);
+    }
+    .fact small { display: block; color: var(--gold2); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+    .fact strong { display: block; color: var(--text); font: bold 17px Georgia, serif; margin-top: 4px; }
+
+    .quote {
+      margin: 18px 0; padding: 16px 18px; border-left: 3px solid var(--gold2);
+      background: rgba(233,189,104,0.05); border-radius: 0 8px 8px 0;
+      color: var(--text); font: italic 16px/1.7 Georgia, serif;
+    }
+
+    .article-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+    .article-nav button {
+      background: #252219; border: 1px solid var(--line); border-radius: 6px; color: var(--gold);
+      padding: 9px 16px; cursor: pointer; font-size: 14px;
+    }
+    .article-nav button:hover { background: #30291b; }
+    .article-nav button:disabled { opacity: 0.35; cursor: default; }
+
+    .side {
+      padding: 30px 6% 40px 24px; border-left: 1px solid var(--line); min-width: 0;
+    }
+    .side h2 { margin: 0 0 6px; color: var(--gold); font: bold 24px Georgia, serif; }
+    .side > p { margin: 0 0 18px; color: var(--muted); font-size: 12px; }
+    .sec-list { display: flex; flex-direction: column; gap: 12px; }
+    .sec-btn {
+      display: grid; grid-template-columns: 34px minmax(0, 1fr) 20px; align-items: center; gap: 12px;
+      width: 100%; min-height: 78px; padding: 14px 16px; text-align: left; cursor: pointer;
+      background: linear-gradient(135deg, #211f18, #151510);
+      border: 1px solid var(--line); border-radius: 10px; color: var(--text); font-family: inherit;
+      transition: 0.25s;
+    }
+    .sec-btn:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .sec-btn.active {
+      background: linear-gradient(135deg, rgba(233,189,104,0.22), rgba(233,189,104,0.06));
+      border-color: var(--gold);
+    }
+    .sec-num { color: var(--gold2); font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+    .sec-btn strong { display: block; color: var(--gold); font: bold 17px Georgia, serif; }
+    .sec-btn small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .sec-arrow { color: var(--gold); font-size: 18px; }
+
+    footer { text-align: center; padding: 25px 15px; border-top: 1px solid var(--line); color: var(--muted); }
+    footer a { color: var(--gold); text-decoration: none; font: bold 25px Georgia, serif; letter-spacing: 3px; }
+    footer p { margin: 8px 0 4px; font-size: 13px; }
+    footer span { font-size: 12px; color: #8f8775; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .main { padding: 22px 16px; }
+      .side { border-left: 0; border-top: 1px solid var(--line); padding: 24px 16px; order: -1; }
+      .sec-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wiki-article { height: auto; max-height: none; padding: 20px; }
+      .facts { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .sec-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="back-row">
+    <a class="back-button" href="explore.html">← Бөлімдерге оралу</a>
+  </div>
+
+  <header class="hero">
+    <span class="eyebrow">ЖІБЕК ЖОЛЫ · ҚАЗАҚСТАН ТАРИХЫ</span>
+    <h1>ОТЫРАР</h1>
+    <p>Сырдария бойындағы ортағасырлық сауда қаласы және ұлы ойшылдардың отаны</p>
+  </header>
+
+  <div class="layout">
+    <main class="main">
+      <article class="wiki-article" id="sectionContent" aria-live="polite"></article>
+    </main>
+
+    <aside class="side">
+      <h2>Зерттеу бөлімдері</h2>
+      <p>Тақырыпты таңдап, мақаланың бөлімімен танысыңыз.</p>
+      <div class="sec-list" id="secList"></div>
+    </aside>
+  </div>
+
+  <footer>
+    <a href="index.html">⌁ ЖІБЕК ЖОЛЫ</a>
+    <p>Ұлы Жібек жолының Қазақстандағы тарихын зерттеуге арналған білім беру жобасы.</p>
+    <span>© 2026 ЖІБЕК ЖОЛЫ</span>
+  </footer>
+
+  <script>
+    const SECTIONS = [
+      {
+        title: 'Жалпы сипаттама', small: 'Қала туралы негізгі мәлімет',
+        html: `
+          <h2>Отырар</h2>
+          <p class="wiki-lead">Отырар — Оңтүстік Қазақстандағы, Арыс өзенінің Сырдарияға құяр тұсындағы ортағасырлық қала. Ол Ұлы Жібек жолының ең маңызды сауда, қолөнер және мәдениет орталықтарының бірі болды.</p>
+          <div class="wiki-rule"></div>
+          <div class="facts">
+            <div class="fact"><small>Орналасуы</small><strong>Түркістан облысы, Отырар ауданы</strong></div>
+            <div class="fact"><small>Басқа атауы</small><strong>Фараб</strong></div>
+            <div class="fact"><small>Бағыт</small><strong>Сырдария тармағы</strong></div>
+          </div>
+          <h3>Қаланың маңызы</h3>
+          <p>Отырар арқылы оңтүстіктен (Шаш, Самарқанд) солтүстікке — Дешті Қыпшақ даласына және шығыстан батысқа баратын керуен жолдары өтті. Сондықтан қала көшпелі дала мен отырықшы аймақтың арасындағы үлкен базарға айналды.</p>
+          <p>Қала маңында көптеген елді мекендер орналасқан, оларды бірге <b>Отырар оазисі</b> деп атайды. Қала орны бүгінде <b>Отырартөбе</b> деген атпен белгілі.</p>`
+      },
+      {
+        title: 'Тарихы', small: 'Пайда болуынан құлдырауына дейін',
+        html: `
+          <h2>Отырардың тарихы</h2>
+          <p class="wiki-lead">Отырар ғасырлар бойы өмір сүріп, бірнеше рет гүлденіп, қайта қирап отырды.</p>
+          <div class="wiki-rule"></div>
+          <h3>Ерте кезең</h3>
+          <p>Археологиялық деректер бойынша Отырар оазисінде адамдар б.з. басынан бастап тұрақты өмір сүрген. Ортағасырлық араб деректерінде қала көбіне <b>Фараб</b> деп аталады.</p>
+          <h3>Гүлдену кезеңі</h3>
+          <p>IX–XII ғасырларда Отырар ірі қалаға айналды. Мұнда мешіттер, моншалар, қолөнер шеберханалары салынып, өз теңгесі соғылды. Қала Хорезммен, Мәуереннахрмен және дала көшпелілерімен белсенді сауда жүргізді.</p>
+          <h3>Темір дәуірі</h3>
+          <p>Моңғол шапқыншылығынан кейін қала қайта қалпына келтірілді. 1405 жылы Қытайға жорыққа шыққан <b>Әмір Темір</b> Отырарда қайтыс болды.</p>
+          <h3>Құлдырау</h3>
+          <p>Кейінгі ғасырлардағы соғыстар, сауда жолдарының өзгеруі және өзен арналарының ауысуы салдарынан қала бірте-бірте әлсіреп, XVIII ғасырда біржола бос қалды.</p>`
+      },
+      {
+        title: 'Отырар апаты', small: '1219–1220 жылдар',
+        html: `
+          <h2>Отырар апаты</h2>
+          <p class="wiki-lead">Отырардың қоршалуы — Шыңғыс ханның Орталық Азияға жорығының басталуы болған тарихи оқиға.</p>
+          <div class="wiki-rule"></div>
+          <h3>Себебі</h3>
+          <p>1218 жылы Шыңғыс хан Хорезм шаһына сауда керуенін жіберді. Керуен Отырарға келгенде, қала билеушісі <b>Ғайыр хан</b> саудагерлерді тыңшылар деп айыптап, қырып тастады. Шыңғыс ханның елшілері де өлтірілді.</p>
+          <h3>Қоршау</h3>
+          <p>1219 жылдың күзінде моңғол әскері Отырарды қоршады. Қала қорғаушылары бірнеше ай бойы табанды қарсылық көрсетті. 1220 жылдың басында қала алынып, қатты қиратылды.</p>
+          <div class="quote">Отырардың ерлікпен қорғалуы — қазақ жеріндегі қалалардың жаулап алушыларға қарсы күресінің символына айналды.</div>
+          <h3>Салдары</h3>
+          <p>Отырар апатынан кейін моңғолдар Мәуереннахр мен Хорезмнің басқа қалаларын да жаулап алды. Бірақ кейін Отырар қайта қалпына келтіріліп, сауда орталығы ретінде өмірін жалғастырды.</p>`
+      },
+      {
+        title: 'Әл-Фараби', small: 'Ұлы ойшылдың отаны',
+        html: `
+          <h2>Әбу Насыр әл-Фараби</h2>
+          <p class="wiki-lead">Әл-Фараби (870–950) — Отырар (Фараб) өңірінде туған әлемге әйгілі ғалым, философ, математик және музыка теоретигі.</p>
+          <div class="wiki-rule"></div>
+          <div class="facts">
+            <div class="fact"><small>Өмір сүрген жылдары</small><strong>870–950</strong></div>
+            <div class="fact"><small>Атағы</small><strong>«Екінші ұстаз»</strong></div>
+            <div class="fact"><small>Қайтыс болған жері</small><strong>Дамаск</strong></div>
+          </div>
+          <h3>Ғылыми мұрасы</h3>
+          <p>Әл-Фараби Аристотельдің еңбектеріне түсініктемелер жазғандықтан, шығыста оны Аристотельден кейінгі <b>«Екінші ұстаз»</b> деп атаған. Ол философия, логика, математика, астрономия және музыка салаларында көптеген еңбектер қалдырды.</p>
+          <ul>
+            <li>«Қайырымды қала тұрғындарының көзқарастары» — қоғам мен мемлекет туралы трактат;</li>
+            <li>«Музыканың ұлы кітабы» — музыка теориясы бойынша іргелі еңбек.</li>
+          </ul>
+          <p>Әл-Фарабидің есімі бүгінде Қазақстанның жетекші университетіне берілген.</p>`
+      },
+      {
+        title: 'Археологиялық зерттеулер', small: 'Қазбалар мен олжалар',
+        html: `
+          <h2>Археологиялық зерттеулер</h2>
+          <p class="wiki-lead">Отырар — Қазақстандағы ең жақсы зерттелген ортағасырлық қалалардың бірі.</p>
+          <div class="wiki-rule"></div>
+          <h3>Отырар экспедициясы</h3>
+          <p>1969 жылдан бастап Отырар оазисін арнайы археологиялық экспедиция жүйелі түрде зерттей бастады. Экспедицияны К.А. Ақышев, кейін К.М. Байпақов басқарды.</p>
+          <h3>Табылған олжалар</h3>
+          <ul>
+            <li>тұрғын үйлер, көшелер мен қала қорғандарының орны;</li>
+            <li>монша, мешіт және қолөнер шеберханаларының қалдықтары;</li>
+            <li>сырлы қыш ыдыстар, теңгелер, металл және шыны бұйымдар.</li>
+          </ul>
+          <h3>Отырар кітапханасы туралы аңыз</h3>
+          <p>Ел аузындағы аңыз бойынша, Отырарда шығыстағы ең бай кітапханалардың бірі болған. Бұл кітапхананың орны әлі табылған жоқ, сондықтан ол туралы мәліметтер аңыз деңгейінде қалып отыр.</p>`
+      },
+      {
+        title: 'Бүгінгі Отырар', small: 'Мұражай-қорық және мұра',
+        html: `
+          <h2>Бүгінгі Отырар</h2>
+          <p class="wiki-lead">Бүгінде Отырар қаласының орны — қорғауға алынған тарихи-мәдени ескерткіш.</p>
+          <div class="wiki-rule"></div>
+          <h3>Мұражай-қорық</h3>
+          <p>Отырартөбе мен оның айналасындағы ескерткіштерді қорғау және зерттеу үшін <b>«Отырар» мемлекеттік археологиялық мұражай-қорығы</b> құрылған. Мұражайда қазба кезінде табылған бұйымдар қойылған.</p>
+          <h3>Арыстан баб кесенесі</h3>
+          <p>Отырар маңында Қожа Ахмет Ясауидің ұстазы саналатын <b>Арыстан бабтың</b> кесенесі орналасқан. Ол — Түркістан өңіріндегі маңызды зиярат ету орындарының бірі.</p>
+          <h3>Тарихи маңызы</h3>
+          <p>Отырар — Жібек жолы өркениетінің, қазақ жеріндегі қала мәдениетінің және ұлы ойшылдардың тарихын еске салатын ұлттық мұра.</p>
+          <p>Отырардың карта бойынша орналасуын <a href="map.html">интерактивті картадан</a> көре аласыз.</p>`
+      }
+    ];
+
+    const content = document.getElementById('sectionContent');
+    const list = document.getElementById('secList');
+    let current = 0;
+
+    function show(i) {
+      current = i;
+      const s = SECTIONS[i];
+      content.innerHTML = `
+        <div class="wiki-topline">
+          <span class="section-kicker">ЖІБЕК ЖОЛЫ · ЭНЦИКЛОПЕДИЯЛЫҚ МАҚАЛА</span>
+          <span class="wiki-language">ҚАЗАҚША</span>
+        </div>
+        ${s.html}
+        <div class="article-nav">
+          <button type="button" id="prevSec" ${i === 0 ? 'disabled' : ''}>← ${i > 0 ? SECTIONS[i - 1].title : 'Алдыңғы'}</button>
+          <button type="button" id="nextSec" ${i === SECTIONS.length - 1 ? 'disabled' : ''}>${i < SECTIONS.length - 1 ? SECTIONS[i + 1].title : 'Келесі'} →</button>
+        </div>`;
+      content.scrollTop = 0;
+      document.getElementById('prevSec').onclick = () => i > 0 && show(i - 1);
+      document.getElementById('nextSec').onclick = () => i < SECTIONS.length - 1 && show(i + 1);
+      [...list.children].forEach((b, k) => b.classList.toggle('active', k === i));
+    }
+
+    SECTIONS.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'sec-btn';
+      b.type = 'button';
+      b.innerHTML = `<span class="sec-num">${String(i + 1).padStart(2, '0')}</span>
+                     <span><strong>${s.title}</strong><small>${s.small}</small></span>
+                     <span class="sec-arrow">↗</span>`;
+      b.addEventListener('click', () => {
+        show(i);
+        if (window.innerWidth <= 900) content.scrollIntoView({ behavior: 'smooth' });
+      });
+      list.appendChild(b);
+    });
+
+    show(0);
+  </script>
+</body>
+</html>
