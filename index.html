@@ -5,19 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ұлы Жібек жолы — Қазақстан тарихы</title>
   <meta name="description" content="Ұлы Жібек жолы: тарихы, Қазақстан жеріндегі қалалары, тауарлары, тұлғалары және бүгінгі мұрасы.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
   <header class="topbar">
-    <a href="#hero" class="brand">
-      <svg class="brand-icon" viewBox="0 0 120 40" aria-hidden="true"><use href="#ornament"/></svg>
-      Жібек жолы
-    </a>
+    <a href="#hero" class="brand">ЖІБЕК ЖОЛЫ</a>
     <nav class="menu" aria-label="Бөлімдер">
       <a href="#kirispe">Кіріспе</a>
       <a href="#tarih">Тарихы</a>
@@ -36,22 +30,28 @@
   <main>
     <!-- 1. Титул -->
     <section id="hero" class="slide hero" data-title="Титул">
-      <div class="stars" aria-hidden="true"></div>
-      <div class="hero-content">
+      <div class="hero-banner">
         <p class="kicker reveal">Қазақстан тарихы</p>
-        <h1 class="reveal">Ұлы Жібек жолы</h1>
-        <p class="lead reveal">Шығыс пен Батысты жалғаған керуен жолы және оның қазақ жеріндегі мұрасы</p>
-        <svg class="ornament reveal" viewBox="0 0 120 40" aria-hidden="true"><use href="#ornament"/></svg>
+        <h1 class="reveal">ҰЛЫ ЖІБЕК ЖОЛЫ</h1>
+        <h2 class="hero-sub reveal">Шығыс пен Батысты жалғаған керуен жолы</h2>
+        <p class="hero-text reveal">Жолдың тарихын, Қазақстан жеріндегі қалаларын, тауарлары мен тұлғаларын және бүгінгі мұрасын бірге қарастырайық.</p>
         <p class="byline reveal">Дайындаған: <b>Студенттің аты-жөні</b> · Тобы: <b>___</b></p>
-        <a href="#kirispe" class="btn reveal">Бастау ↓</a>
+        <a href="#kirispe" class="btn reveal">Бастау →</a>
       </div>
-      <svg class="dunes" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
-        <path class="dune d3" d="M0 190 C 240 120 420 210 640 160 S 1080 90 1440 170 V320 H0Z"/>
-        <path class="dune d2" d="M0 230 C 200 180 380 260 620 215 S 1000 170 1440 235 V320 H0Z"/>
-        <path class="route" d="M-20 262 C 260 220 460 290 720 250 S 1180 210 1460 262"/>
-        <path class="dune d1" d="M0 270 C 260 240 460 300 760 270 S 1200 250 1440 285 V320 H0Z"/>
-      </svg>
-      <p class="hint">← → немесе кликер арқылы слайд ауыстыру</p>
+      <div class="periods">
+        <a href="#tarih" class="period reveal">
+          <h3>Жолдың ашылуы</h3>
+          <p>Б.з.д. II ғасыр: Чжан Цянь елшілігі және алғашқы керуендер.</p>
+        </a>
+        <a href="#qalalar" class="period reveal">
+          <h3>Гүлдену дәуірі</h3>
+          <p>IX–XII ғасырлар: Отырар, Тараз, Сығанақ — ірі сауда орталықтары.</p>
+        </a>
+        <a href="#buginI" class="period reveal">
+          <h3>Бүгінгі мұра</h3>
+          <p>2014 жыл: ЮНЕСКО тізімі және жаңа Жібек жолы бастамалары.</p>
+        </a>
+      </div>
     </section>
 
     <!-- 2. Кіріспе -->
@@ -85,7 +85,7 @@
     </section>
 
     <!-- 3. Тарихы -->
-    <section id="tarih" class="slide" data-title="Тарихы">
+    <section id="tarih" class="slide light"data-title="Тарихы">
       <div class="wrap">
         <p class="kicker reveal">02 · Тарихы</p>
         <h2 class="reveal">Жолдың тарихи кезеңдері</h2>
@@ -139,8 +139,9 @@
           <svg class="route-map" viewBox="0 0 1200 380" role="img" aria-label="Ұлы Жібек жолының сызбасы: Константинопольден Чанъаньға дейін">
             <defs>
               <linearGradient id="routeGrad" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="1140" y2="0">
-                <stop offset="0" stop-color="#2bb3a3"/>
-                <stop offset="1" stop-color="#d9a441"/>
+                <stop offset="0" stop-color="#765b2d"/>
+                <stop offset="0.5" stop-color="#e9bd68"/>
+                <stop offset="1" stop-color="#765b2d"/>
               </linearGradient>
             </defs>
             <!-- Сырдария тармағы -->
@@ -183,7 +184,7 @@
     </section>
 
     <!-- 5. Қалалар -->
-    <section id="qalalar" class="slide" data-title="Қалалар">
+    <section id="qalalar" class="slide light"data-title="Қалалар">
       <div class="wrap">
         <p class="kicker reveal">04 · Қалалар</p>
         <h2 class="reveal">Жол бойындағы ұлы қалалар</h2>
@@ -267,7 +268,7 @@
     </section>
 
     <!-- 7. Тұлғалар -->
-    <section id="tulgalar" class="slide" data-title="Тұлғалар">
+    <section id="tulgalar" class="slide light"data-title="Тұлғалар">
       <div class="wrap">
         <p class="kicker reveal">06 · Тұлғалар</p>
         <h2 class="reveal">Жолмен байланысты тұлғалар</h2>
@@ -332,7 +333,7 @@
     </section>
 
     <!-- 9. Сынақ -->
-    <section id="quiz" class="slide" data-title="Сынақ">
+    <section id="quiz" class="slide light"data-title="Сынақ">
       <div class="wrap narrow">
         <p class="kicker reveal">08 · Сынақ</p>
         <h2 class="reveal">Өзіңізді тексеріңіз</h2>
@@ -371,6 +372,12 @@
       </div>
     </section>
   </main>
+
+  <footer class="footer">
+    <h2>ЖІБЕК ЖОЛЫ</h2>
+    <p>Ұлы Жібек жолының тарихына арналған оқу жобасы · Қазақстан тарихы</p>
+    <p class="keys">Слайдтарды ← → пернелерімен немесе кликермен ауыстырыңыз · F — толық экран</p>
+  </footer>
 
   <!-- Қошқар мүйіз ою-өрнегі -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
